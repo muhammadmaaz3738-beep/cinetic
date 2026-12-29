@@ -8,6 +8,10 @@ Versions 0.1.0 to 0.5.0 were development versions, and 1.0.0-beta was the first 
 
 ## [Unreleased]
 
+### Added
+
+- Speak a script locally with `narrate.py` and get the start and end of every word without a transcription step. It writes the narration, a timing file and an SRT. `narrate.Captions` brings each word in on the frame the voice begins it. Try [the voiceover example](examples/voiceover).
+
 ## [3.1.0] - 2026-12-26
 
 **Cinetic Studio 3.1** lets you put a video inside a word, animate text along a path and time words to a recording. Open <code>assets/phrasing.html</code> in your installed copy to try the timing editor.
