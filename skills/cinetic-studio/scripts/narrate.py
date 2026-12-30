@@ -159,7 +159,7 @@ def word_times(words, alone, chunks, spans):
 class Narrator:
     """A local voice. Load it once and reuse it for every take."""
 
-    def __init__(self, voice="af_heart", *, speed=1.0, lang=None, say=None, home=MODEL_HOME):
+    def __init__(self, voice="am_michael", *, speed=1.15, lang=None, say=None, home=MODEL_HOME):
         """say maps a written word to a spelling that sounds right, e.g. {"Cinetic": "sinettic"}."""
         home = Path(home)
         if not (home / TIMED).exists():
@@ -372,8 +372,8 @@ def main():
     s = sub.add_parser("speak", help="write voice.wav, voice.json and voice.srt")
     s.add_argument("script", type=Path, help="UTF-8 text, blank lines between paragraphs")
     s.add_argument("out", type=Path, help="folder for this take")
-    s.add_argument("--voice", default="af_heart")
-    s.add_argument("--speed", type=float, default=1.0)
+    s.add_argument("--voice", default="am_michael")
+    s.add_argument("--speed", type=float, default=1.15)
     s.add_argument("--lang", help="espeak language code")
     s.add_argument("--say", action="append", default=[], metavar="WORD=SOUND")
     s.add_argument("--home", type=Path, default=MODEL_HOME)

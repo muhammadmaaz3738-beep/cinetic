@@ -65,7 +65,7 @@ Set `start` to the edit time of the first sample. Times passed to `.at(seconds)`
 ```text
 python -m pip install kokoro-onnx onnx
 python <S>/narrate.py setup
-python <S>/narrate.py speak script.txt work/take-1 --voice af_heart --speed 1.0 --say "Cinetic=sinettic"
+python <S>/narrate.py speak script.txt work/take-1 --voice am_michael --speed 1.15 --say "Cinetic=sinettic"
 ```
 
 The folder receives `voice.wav`, `voice.json` with the word times and `voice.srt` for upload. A blank line in the script makes a longer pause. Use `--say` for a name the voice gets wrong. The caption keeps the written spelling. Voices beginning with `a` are American and `b` British. An unknown name prints the full list. Other languages need `--lang` and a listen by a speaker.
