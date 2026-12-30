@@ -45,6 +45,8 @@ Without references, try three genuinely different openings. Make one work withou
 
 Honor a silent brief. Otherwise audition several professionally produced tracks from allowed sources. Verify terms for the actual recording, edits, synchronization and distribution. Log artist, license, URL, required attribution and edits. The [sound guide](references/tools.md) covers shortlisting and excluding past credits. Listen for a change of texture, a useful rest, an accent for the payoff and a real ending. Give the best two candidates full arrangements. [Switch against the same picture](references/tools.md#listen-against-one-picture) at matched loudness. Let the winning phrase change the cut.
 
+For a narrated film, [speak the script first](references/tools.md#speak-a-script-and-caption-it) and cut to its word times.
+
 Place foley and movement on one clock. Let a sound anticipate a change, put the attack on contact and let a tail cross the cut. Choose a few material details that can be heard at low volume. Leave some actions silent. [Track a moving sound in stereo](references/tools.md#follow-the-picture-in-stereo) when location matters. Check attacks after trimming, resampling, processing and encoding.
 
 ## Build and finish

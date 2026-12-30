@@ -45,6 +45,7 @@ FILES = (
     "scripts/lettering.py",
     "scripts/listen.py",
     "scripts/motion.py",
+    "scripts/narrate.py",
     "scripts/reflow.py",
     "scripts/review.py",
     "scripts/rhythm.py",

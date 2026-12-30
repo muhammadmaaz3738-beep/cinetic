@@ -58,6 +58,28 @@ Set `start` to the edit time of the first sample. Times passed to `.at(seconds)`
 
 `.flex(hz=6.5, damping=.62)` returns a sampler in the same time units. It solves a driven linear oscillator for the piecewise linear load at 400 samples per second. Damping below 1 lets it ring. At 1 it returns critically damped. The output is signed and can overshoot. Keep natural frequencies comfortably below half the film rate and test the actual shutter. A time-stretched recording needs a new measurement.
 
+## Speak a script and caption it
+
+`narrate.py` turns a text file into narration on this machine and records when each word is spoken. It runs [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an Apache 2.0 voice model, through the MIT licensed kokoro-onnx. Confirm the terms for your own release. Fetch the model once, about 350 MB from GitHub.
+
+```text
+python -m pip install kokoro-onnx onnx
+python <S>/narrate.py setup
+python <S>/narrate.py speak script.txt work/take-1 --voice am_michael --speed 1.15 --say "Cinetic=sinettic"
+```
+
+The folder receives `voice.wav`, `voice.json` with the word times and `voice.srt` for upload. A blank line in the script makes a longer pause. Use `--say` for a name the voice gets wrong. The caption keeps the written spelling. Voices beginning with `a` are American and `b` British. An unknown name prints the full list. Other languages need `--lang` and a listen by a speaker.
+
+```python
+import narrate
+words, seconds = narrate.load("work/take-1/voice.json")
+captions = narrate.Captions(words, "fonts/Medium.ttf", fps=60, size=72, center=(.5, .8))
+# Inside scene(t, frame), on a Skia canvas:
+captions.draw(canvas, frame, 0xFFFFFFFF, accent=0xFFFF8A3D, shade=0xA0000000)
+```
+
+Lines break at sentences, commas and rests, then wherever the actual lettering runs out of room. Leave `shade` out on a plain ground. Read `words` for picture cues too, so a new take moves the whole edit. Use the recording as the bed in `st.finish`, or as a `Cue` over music with ducking. Listen to the complete take for names, figures and stress before rendering.
+
 ## Listen against one picture
 
 For a quick shortlist, try `st.audition` above. For complete mixes use `listen.py` with NumPy and FFmpeg including the `ebur128` filter. These are local files only. In each new output directory open `index.html` in a browser with support for the media. `guide.json` has the measurements and the recorded names.
