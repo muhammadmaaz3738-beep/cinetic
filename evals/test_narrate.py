@@ -10,6 +10,7 @@ from studio import SKILL, example_font
 
 sys.path.insert(0, str(SKILL / "scripts"))
 try:
+    import kinetic  # noqa: F401  narrate loads it when Captions is first built
     import narrate as na
 finally:
     sys.path.pop(0)
